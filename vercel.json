@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{views,public}/**"
+      "includeFiles": "views/**"
     }
   },
   "rewrites": [
@@ -10,6 +10,6 @@
     { "source": "/index.html", "destination": "/api/index?__path=/index.html" },
     { "source": "/login", "destination": "/api/index?__path=/login" },
     { "source": "/login.html", "destination": "/api/index?__path=/login.html" },
-    { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" }
+    { "source": "/api/((?!index$).*)", "destination": "/api/index?__path=/api/$1" }
   ]
 }
