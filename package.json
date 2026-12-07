@@ -2,8 +2,9 @@
   "name": "typepulse-pro",
   "version": "1.0.0",
   "description": "TypePulse Pro typing speed and precision app with Supabase authentication and persistence",
+  "main": "server.js",
   "scripts": {
-    "start": "node local-server.js"
+    "start": "node server.js"
   },
   "engines": {
     "node": ">=18.0.0"
