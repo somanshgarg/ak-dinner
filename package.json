@@ -1,12 +1,15 @@
 {
   "name": "typepulse-pro",
   "version": "1.0.0",
-  "description": "TypePulse Pro typing speed and precision app with SQLite authentication and persistence",
+  "description": "TypePulse Pro typing speed and precision app with Supabase authentication and persistence",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0"
   }
 }
