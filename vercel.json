@@ -2,14 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.js": {
-      "includeFiles": "views/**"
+      "includeFiles": "{views,public}/**"
     }
   },
   "rewrites": [
-    { "source": "/", "destination": "/api/index" },
-    { "source": "/index.html", "destination": "/api/index" },
-    { "source": "/login", "destination": "/api/index" },
-    { "source": "/login.html", "destination": "/api/index" },
-    { "source": "/api/(.*)", "destination": "/api/index" }
+    { "source": "/", "destination": "/api/index?__path=/" },
+    { "source": "/index.html", "destination": "/api/index?__path=/index.html" },
+    { "source": "/login", "destination": "/api/index?__path=/login" },
+    { "source": "/login.html", "destination": "/api/index?__path=/login.html" },
+    { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" }
   ]
 }
