@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | TypePulse Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <div class="auth-card">
+            <!-- Brand Header -->
+            <div class="auth-brand">
+                <div class="logo-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                        <line x1="9" y1="20" x2="15" y2="20"></line>
+                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>TypePulse</h1>
+                    <span class="version-tag">PRO</span>
+                </div>
+            </div>
+
+            <p class="auth-subtitle">Sign in to sync your WPM history, personal bests, and keyboard preferences.</p>
+
+            <!-- Mode Tabs -->
+            <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true">Sign In</button>
+                <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false">Create Account</button>
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="authAlert" class="auth-alert hidden" role="alert"></div>
+
+            <!-- Form -->
+            <form id="authForm" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="usernameInput">Username</label>
+                    <input
+                        type="text"
+                        id="usernameInput"
+                        name="username"
+                        autocomplete="username"
+                        placeholder="e.g. speed_typist"
+                        minlength="3"
+                        maxlength="24"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">Password</label>
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="passwordInput"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter password"
+                            minlength="4"
+                            required
+                        >
+                        <button type="button" class="toggle-pw-btn" id="togglePwBtn" aria-label="Show password" title="Show/hide password">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="confirmGroup">
+                    <label for="confirmPasswordInput">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPasswordInput"
+                        name="confirmPassword"
+                        autocomplete="new-password"
+                        placeholder="Re-enter password"
+                        minlength="4"
+                    >
+                </div>
+
+                <button type="submit" class="pill-btn primary-btn auth-submit-btn" id="authSubmitBtn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-footer-note">
+                <span>Powered by SQLite &bull; Local Session Auth</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            // Apply saved theme if any
+            try {
+                const savedTheme = localStorage.getItem('typepulse_theme_v1');
+                if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+            } catch (e) {}
+
+            let mode = 'login'; // 'login' | 'register'
+
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const confirmGroup = document.getElementById('confirmGroup');
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+            const togglePwBtn = document.getElementById('togglePwBtn');
+            const authSubmitBtn = document.getElementById('authSubmitBtn');
+            const authAlert = document.getElementById('authAlert');
+            const authForm = document.getElementById('authForm');
+
+            function showAlert(msg, type = 'error') {
+                authAlert.textContent = msg;
+                authAlert.className = `auth-alert ${type}`;
+            }
+
+            function clearAlert() {
+                authAlert.className = 'auth-alert hidden';
+                authAlert.textContent = '';
+            }
+
+            function setMode(nextMode) {
+                mode = nextMode;
+                clearAlert();
+                const isReg = mode === 'register';
+                tabLogin.classList.toggle('active', !isReg);
+                tabRegister.classList.toggle('active', isReg);
+                tabLogin.setAttribute('aria-selected', String(!isReg));
+                tabRegister.setAttribute('aria-selected', String(isReg));
+                confirmGroup.classList.toggle('hidden', !isReg);
+                confirmPasswordInput.required = isReg;
+                passwordInput.autocomplete = isReg ? 'new-password' : 'current-password';
+                authSubmitBtn.textContent = isReg ? 'Create Account' : 'Sign In';
+            }
+
+            tabLogin.addEventListener('click', () => setMode('login'));
+            tabRegister.addEventListener('click', () => setMode('register'));
+
+            togglePwBtn.addEventListener('click', () => {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+                confirmPasswordInput.type = isHidden ? 'text' : 'password';
+                togglePwBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            });
+
+            authForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearAlert();
+
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+
+                if (username.length < 3) {
+                    showAlert('Username must be at least 3 characters.');
+                    return;
+                }
+                if (password.length < 4) {
+                    showAlert('Password must be at least 4 characters.');
+                    return;
+                }
+                if (mode === 'register' && password !== confirmPasswordInput.value) {
+                    showAlert('Passwords do not match.');
+                    return;
+                }
+
+                authSubmitBtn.disabled = true;
+                authSubmitBtn.textContent = mode === 'register' ? 'Creating account...' : 'Signing in...';
+
+                try {
+                    const endpoint = mode === 'register' ? '/api/register' : '/api/login';
+                    const res = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+                    const data = await res.json();
+
+                    if (!res.ok) {
+                        showAlert(data.error || 'Authentication failed.');
+                        authSubmitBtn.disabled = false;
+                        authSubmitBtn.textContent = mode === 'register' ? 'Create Account' : 'Sign In';
+                        return;
+                    }
+
+                    window.location.href = '/';
+                } catch (err) {
+                    showAlert('Could not reach the server. Please make sure the Node server is running.');
+                    authSubmitBtn.disabled = false;
+                    authSubmitBtn.textContent = mode === 'register' ? 'Create Account' : 'Sign In';
+                }
+            });
+
+            usernameInput.focus();
+        })();
+    </script>
+</body>
+</html>
